@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sequences & Series Visualizer - Calculus Learning Tool</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sequences & Series Visualizer</h1>
+            <p class="subtitle">A Study in Convergence and Divergence</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" data-tab="sequences">Sequences</button>
+            <button class="tab-button" data-tab="series">Series</button>
+            <button class="tab-button" data-tab="tests">Convergence Tests</button>
+        </div>
+
+        <!-- SEQUENCES TAB -->
+        <div id="sequences" class="tab-content active">
+            <div class="content-grid">
+                <div class="controls-panel">
+                    <h2>Sequence Type</h2>
+                    <select id="sequenceType" class="select-input">
+                        <option value="arithmetic">Arithmetic Sequence</option>
+                        <option value="geometric">Geometric Sequence</option>
+                        <option value="harmonic">Harmonic Sequence</option>
+                        <option value="factorial">Factorial Growth</option>
+                        <option value="alternating">Alternating Sequence</option>
+                        <option value="power">Power Sequence (n^p)</option>
+                        <option value="custom">Custom Formula</option>
+                    </select>
+
+                    <div id="arithmeticParams" class="param-group">
+                        <h3>Parameters</h3>
+                        <label>
+                            First term (a₁):
+                            <input type="number" id="a1_arith" value="1" step="0.1">
+                        </label>
+                        <label>
+                            Common difference (d):
+                            <input type="number" id="d_arith" value="2" step="0.1">
+                        </label>
+                    </div>
+
+                    <div id="geometricParams" class="param-group" style="display:none;">
+                        <h3>Parameters</h3>
+                        <label>
+                            First term (a₁):
+                            <input type="number" id="a1_geom" value="1" step="0.1">
+                        </label>
+                        <label>
+                            Common ratio (r):
+                            <input type="number" id="r_geom" value="0.5" step="0.1">
+                        </label>
+                    </div>
+
+                    <div id="powerParams" class="param-group" style="display:none;">
+                        <h3>Parameters</h3>
+                        <label>
+                            Power (p):
+                            <input type="number" id="p_power" value="2" step="0.1">
+                        </label>
+                        <label>
+                            Coefficient (a):
+                            <input type="number" id="a_power" value="1" step="0.1">
+                        </label>
+                    </div>
+
+                    <div id="customParams" class="param-group" style="display:none;">
+                        <h3>Custom Formula</h3>
+                        <label>
+                            Enter formula (use 'n' as variable):
+                            <input type="text" id="customFormula" value="1/n" placeholder="e.g., 1/n, n^2, (-1)^n/n">
+                        </label>
+                        <small>Examples: 1/n, n^2, sin(n), (-1)^n/n</small>
+                    </div>
+
+                    <label>
+                        Number of terms (N):
+                        <input type="number" id="numTerms" value="20" min="5" max="100" step="1">
+                    </label>
+
+                    <button id="updateSequence" class="btn-primary">Update Visualization</button>
+
+                    <div class="info-box" id="sequenceInfo">
+                        <h3>Formula</h3>
+                        <div id="sequenceFormula" class="formula">aₙ = a₁ + (n-1)d</div>
+                        <div id="convergenceInfo" class="convergence-info"></div>
+                    </div>
+
+                    <div class="term-display" id="termDisplay">
+                        <h3>First 10 Terms</h3>
+                        <div id="termsList"></div>
+                    </div>
+                </div>
+
+                <div class="visualization-panel">
+                    <canvas id="sequenceCanvas"></canvas>
+                    <div class="legend" id="sequenceLegend"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SERIES TAB -->
+        <div id="series" class="tab-content">
+            <div class="content-grid">
+                <div class="controls-panel">
+                    <h2>Series Type</h2>
+                    <select id="seriesType" class="select-input">
+                        <option value="geometric">Geometric Series</option>
+                        <option value="p-series">P-Series</option>
+                        <option value="harmonic">Harmonic Series</option>
+                        <option value="alternating-harmonic">Alternating Harmonic</option>
+                        <option value="telescoping">Telescoping Series</option>
+                        <option value="power">Power Series</option>
+                    </select>
+
+                    <div id="geometricSeriesParams" class="param-group">
+                        <h3>Parameters</h3>
+                        <label>
+                            First term (a):
+                            <input type="number" id="a_series_geom" value="1" step="0.1">
+                        </label>
+                        <label>
+                            Common ratio (r):
+                            <input type="number" id="r_series_geom" value="0.5" step="0.1">
+                        </label>
+                    </div>
+
+                    <div id="pSeriesParams" class="param-group" style="display:none;">
+                        <h3>Parameters</h3>
+                        <label>
+                            Power (p):
+                            <input type="number" id="p_series" value="2" step="0.1">
+                        </label>
+                    </div>
+
+                    <label>
+                        Partial sums to show (N):
+                        <input type="number" id="numPartialSums" value="30" min="5" max="200" step="1">
+                    </label>
+
+                    <button id="updateSeries" class="btn-primary">Update Visualization</button>
+
+                    <div class="info-box" id="seriesInfo">
+                        <h3>Series Formula</h3>
+                        <div id="seriesFormula" class="formula">∑(n=1 to ∞) ar^(n-1)</div>
+                        <div id="seriesConvergenceInfo" class="convergence-info"></div>
+                        <div id="seriesSumInfo" class="sum-info"></div>
+                    </div>
+
+                    <div class="term-display" id="partialSumsDisplay">
+                        <h3>Partial Sums</h3>
+                        <div id="partialSumsList"></div>
+                    </div>
+                </div>
+
+                <div class="visualization-panel">
+                    <canvas id="seriesCanvas"></canvas>
+                    <div class="legend" id="seriesLegend"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONVERGENCE TESTS TAB -->
+        <div id="tests" class="tab-content">
+            <div class="tests-grid">
+                <div class="test-card">
+                    <h2>Divergence Test (nth Term Test)</h2>
+                    <p class="test-description">
+                        If lim(n→∞) aₙ ≠ 0, then ∑aₙ <strong>diverges</strong>.
+                    </p>
+                    <div class="test-note">
+                        ⚠️ Note: If lim(n→∞) aₙ = 0, the test is <strong>inconclusive</strong>.
+                    </div>
+                    <div class="test-example">
+                        <strong>Example:</strong> ∑(n/(n+1)) diverges because lim(n→∞) n/(n+1) = 1 ≠ 0
+                    </div>
+                </div>
+
+                <div class="test-card">
+                    <h2>Geometric Series Test</h2>
+                    <p class="test-description">
+                        ∑ar^(n-1) converges if |r| < 1, and the sum is a/(1-r).
+                    </p>
+                    <div class="test-note">
+                        If |r| ≥ 1, the series <strong>diverges</strong>.
+                    </div>
+                    <div class="test-example">
+                        <strong>Example:</strong> ∑(1/2)^n converges to 1
+                    </div>
+                </div>
+
+                <div class="test-card">
+                    <h2>P-Series Test</h2>
+                    <p class="test-description">
+                        ∑(1/n^p) converges if p > 1, diverges if p ≤ 1.
+                    </p>
+                    <div class="test-example">
+                        <strong>Examples:</strong><br>
+                        • ∑(1/n²) converges (p=2 > 1)<br>
+                        • ∑(1/n) diverges (harmonic series, p=1)
+                    </div>
+                </div>
+
+                <div class="test-card">
+                    <h2>Comparison Test</h2>
+                    <p class="test-description">
+                        For series with positive terms: If 0 ≤ aₙ ≤ bₙ:<br>
+                        • If ∑bₙ converges, then ∑aₙ converges<br>
+                        • If ∑aₙ diverges, then ∑bₙ diverges
+                    </p>
+                </div>
+
+                <div class="test-card">
+                    <h2>Ratio Test</h2>
+                    <p class="test-description">
+                        Let L = lim(n→∞) |aₙ₊₁/aₙ|<br>
+                        • If L < 1: series converges<br>
+                        • If L > 1: series diverges<br>
+                        • If L = 1: test is inconclusive
+                    </p>
+                    <div class="test-example">
+                        <strong>Great for:</strong> Factorials, exponentials
+                    </div>
+                </div>
+
+                <div class="test-card">
+                    <h2>Alternating Series Test</h2>
+                    <p class="test-description">
+                        ∑(-1)^n bₙ converges if:<br>
+                        1. bₙ > 0<br>
+                        2. bₙ is decreasing<br>
+                        3. lim(n→∞) bₙ = 0
+                    </p>
+                    <div class="test-example">
+                        <strong>Example:</strong> ∑(-1)^n/n converges (alternating harmonic)
+                    </div>
+                </div>
+
+                <div class="test-card">
+                    <h2>Integral Test</h2>
+                    <p class="test-description">
+                        If f(x) is continuous, positive, and decreasing for x ≥ 1:<br>
+                        ∑f(n) and ∫f(x)dx either both converge or both diverge.
+                    </p>
+                </div>
+
+                <div class="test-card">
+                    <h2>Root Test</h2>
+                    <p class="test-description">
+                        Let L = lim(n→∞) ⁿ√|aₙ|<br>
+                        • If L < 1: series converges<br>
+                        • If L > 1: series diverges<br>
+                        • If L = 1: test is inconclusive
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Built for calculus students | Use the interactive controls to explore convergence and divergence</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
